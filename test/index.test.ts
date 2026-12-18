@@ -4,10 +4,12 @@ const loadInfo = vi.fn();
 const getRows = vi.fn();
 
 vi.mock('google-spreadsheet', () => ({
-    GoogleSpreadsheet: vi.fn(() => ({
-        loadInfo,
-        sheetsByIndex: [{ getRows }],
-    })),
+    GoogleSpreadsheet: vi.fn(function () {
+        return {
+            loadInfo,
+            sheetsByIndex: [{ getRows }],
+        };
+    }),
 }));
 
 vi.mock('google-auth-library', () => ({
